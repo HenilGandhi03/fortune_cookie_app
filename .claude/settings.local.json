@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm /Users/henil/Desktop/Code/fortune_cookie_app/lib/providers/fortune_history.dart)",
+      "Bash(flutter pub *)",
+      "Bash(flutter analyze *)"
+    ],
+    "additionalDirectories": [
+      "/Users/henil/Desktop/Code/fortune_cookie_app/lib/providers"
+    ]
+  }
+}
