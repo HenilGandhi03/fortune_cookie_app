@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../models/fortune_history.dart';
 import '../providers/fortune_provider.dart';
+import '../utils/app_colors.dart';
+import '../utils/app_size.dart';
 
 class AllFortunesPage extends StatelessWidget {
   const AllFortunesPage({super.key, required this.onShareFortune});
@@ -14,16 +17,16 @@ class AllFortunesPage extends StatelessWidget {
     final history = context.watch<FortuneProvider>().history;
 
     return Scaffold(
-      backgroundColor: const Color(0xff1D1242),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xff1D1242),
+        backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: AppColors.white),
         title: const Text(
           "All Fortunes",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontFamily: "PlayfairDisplay",
           ),
@@ -41,13 +44,14 @@ class AllFortunesPage extends StatelessWidget {
           ? const Center(
               child: Text(
                 "No fortunes yet",
-                style: TextStyle(color: Colors.white70),
+                style: TextStyle(color: AppColors.white),
               ),
             )
           : ListView.separated(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSize.spaceL),
               itemCount: history.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, __) =>
+                  const SizedBox(height: AppSize.spaceM),
               itemBuilder: (_, index) {
                 final item = history[index];
 
@@ -56,12 +60,14 @@ class AllFortunesPage extends StatelessWidget {
                   direction: DismissDirection.endToStart,
                   background: Container(
                     alignment: Alignment.centerRight,
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    decoration: BoxDecoration(
-                      color: Colors.redAccent,
-                      borderRadius: BorderRadius.circular(18),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSize.spaceXXL,
                     ),
-                    child: const Icon(Icons.delete, color: Colors.white),
+                    decoration: BoxDecoration(
+                      color: AppColors.red,
+                      borderRadius: BorderRadius.circular(AppSize.radiusM),
+                    ),
+                    child: const Icon(Icons.delete, color: AppColors.white),
                   ),
                   onDismissed: (_) =>
                       context.read<FortuneProvider>().removeFortune(item),
@@ -70,7 +76,10 @@ class AllFortunesPage extends StatelessWidget {
                     isLatest: index == 0,
                     onToggleFavorite: () =>
                         context.read<FortuneProvider>().toggleFavorite(item),
-                    onTap: () => onShareFortune(item.fortune),
+                    onTap: () => {
+                      HapticFeedback.lightImpact(),
+                      onShareFortune(item.fortune),
+                    },
                   ),
                 );
               },
@@ -94,13 +103,14 @@ class AllFortunesPage extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text("Delete", style: TextStyle(color: Colors.red)),
+            child: const Text("Delete", style: TextStyle(color: AppColors.red)),
           ),
         ],
       ),
     );
 
     if (confirmed == true) {
+      HapticFeedback.mediumImpact();
       await provider.clearHistory();
     }
   }
@@ -123,22 +133,25 @@ class FortuneTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AppSize.radiusM),
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(AppSize.spaceLL),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppSize.radiusM),
           gradient: isLatest
               ? const LinearGradient(
-                  colors: [Color(0xff7B61FF), Color(0xff5A45D6)],
+                  colors: [
+                    AppColors.latestGradientStart,
+                    AppColors.latestGradientEnd,
+                  ],
                 )
               : null,
-          color: isLatest ? null : Colors.white,
+          color: isLatest ? null : AppColors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black,
-              blurRadius: 8,
+              color: AppColors.black,
+              blurRadius: AppSize.blurS,
               offset: const Offset(0, 3),
             ),
           ],
@@ -149,14 +162,14 @@ class FortuneTile extends StatelessWidget {
               child: Text(
                 item.fortune,
                 style: TextStyle(
-                  fontSize: 17,
-                  height: 1.45,
-                  color: isLatest ? Colors.white : Colors.black87,
+                  fontSize: AppSize.fontM,
+                  height: AppSize.lineHeightNormal,
+                  color: isLatest ? AppColors.white : AppColors.black,
                   fontWeight: FontWeight.w500,
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSize.spaceM),
             IconButton(
               onPressed: onToggleFavorite,
               icon: Icon(
@@ -164,14 +177,14 @@ class FortuneTile extends StatelessWidget {
                     ? Icons.star_rounded
                     : Icons.star_border_rounded,
                 color: item.isFavorite
-                    ? Colors.amberAccent
-                    : (isLatest ? Colors.amberAccent : Colors.grey.shade400),
+                    ? AppColors.accent
+                    : (isLatest ? AppColors.accent : AppColors.grey),
               ),
             ),
             Icon(
               Icons.share,
-              size: 20,
-              color: isLatest ? Colors.white70 : Colors.grey.shade400,
+              size: AppSize.iconM,
+              color: isLatest ? AppColors.white : AppColors.grey,
             ),
           ],
         ),

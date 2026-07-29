@@ -1,19 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:fortune_cookie_app/utils/app_colors.dart';
+import 'package:fortune_cookie_app/utils/app_size.dart';
 
 class FortuneDivider extends StatelessWidget {
   const FortuneDivider({super.key});
+
+  static const _lineSize = Size(50, AppSize.iconL);
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        CustomPaint(size: const Size(50, 25), painter: LinePainter()),
-        const SizedBox(width: 20),
-        const Icon(Icons.auto_awesome, size: 25, color: AppColors.accent),
-        const SizedBox(width: 20),
-        CustomPaint(size: const Size(50, 25), painter: LinePainter()),
+        CustomPaint(size: _lineSize, painter: LinePainter()),
+        const SizedBox(width: AppSize.spaceXL),
+        const Icon(
+          Icons.auto_awesome,
+          size: AppSize.iconL,
+          color: AppColors.accent,
+        ),
+        const SizedBox(width: AppSize.spaceXL),
+        CustomPaint(size: _lineSize, painter: LinePainter()),
       ],
     );
   }

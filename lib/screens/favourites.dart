@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/fortune_provider.dart';
+import '../utils/app_colors.dart';
+import '../utils/app_size.dart';
 
 class FavouritesPage extends StatelessWidget {
   const FavouritesPage({super.key, required this.onShareFortune});
@@ -13,16 +15,16 @@ class FavouritesPage extends StatelessWidget {
     final favorites = context.watch<FortuneProvider>().favorites;
 
     return Scaffold(
-      backgroundColor: const Color(0xff1D1242),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xff1D1242),
+        backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: AppColors.white),
         title: const Text(
           "Favourites",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontFamily: "PlayfairDisplay",
           ),
@@ -32,25 +34,29 @@ class FavouritesPage extends StatelessWidget {
           ? const Center(
               child: Text(
                 'Your favourite fortunes will appear here.',
-                style: TextStyle(color: Colors.white70, fontSize: 18),
+                style: TextStyle(
+                  color: AppColors.white,
+                  fontSize: AppSize.fontL,
+                ),
                 textAlign: TextAlign.center,
               ),
             )
           : ListView.separated(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSize.spaceL),
               itemCount: favorites.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, __) =>
+                  const SizedBox(height: AppSize.spaceM),
               itemBuilder: (_, index) {
                 final item = favorites[index];
 
                 return InkWell(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(AppSize.radiusM),
                   onTap: () => onShareFortune(item.fortune),
                   child: Container(
-                    padding: const EdgeInsets.all(18),
+                    padding: const EdgeInsets.all(AppSize.spaceLL),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(18),
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(AppSize.radiusM),
                     ),
                     child: Row(
                       children: [
@@ -58,27 +64,27 @@ class FavouritesPage extends StatelessWidget {
                           child: Text(
                             item.fortune,
                             style: const TextStyle(
-                              fontSize: 17,
-                              height: 1.45,
-                              color: Colors.black87,
+                              fontSize: AppSize.fontM,
+                              height: AppSize.lineHeightNormal,
+                              color: AppColors.black,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppSize.spaceM),
                         IconButton(
                           onPressed: () => context
                               .read<FortuneProvider>()
                               .toggleFavorite(item),
                           icon: const Icon(
                             Icons.star_rounded,
-                            color: Colors.amberAccent,
+                            color: AppColors.accent,
                           ),
                         ),
                         Icon(
                           Icons.share,
-                          size: 20,
-                          color: Colors.grey.shade400,
+                          size: AppSize.iconM,
+                          color: AppColors.grey,
                         ),
                       ],
                     ),

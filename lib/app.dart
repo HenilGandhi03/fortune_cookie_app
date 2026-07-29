@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'utils/app_colors.dart';
 import 'screens/home_page.dart';
 
 class MyApp extends StatelessWidget {
@@ -10,7 +11,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Fortune Cookie',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.seed),
       ),
       home: HomePage(),
     );

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:fortune_cookie_app/utils/app_colors.dart';
+import 'package:fortune_cookie_app/utils/app_size.dart';
 import 'package:fortune_cookie_app/widgets/fortune_divider.dart';
 
 class ShareCard extends StatelessWidget {
@@ -11,8 +13,8 @@ class ShareCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: Colors.white, width: 0.7),
+        borderRadius: BorderRadius.circular(AppSize.radiusL),
+        border: Border.all(color: AppColors.white, width: AppSize.borderThin),
       ),
       child: Stack(
         children: [
@@ -31,7 +33,7 @@ class _Background extends StatelessWidget {
   Widget build(BuildContext context) {
     return Positioned.fill(
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(AppSize.radiusL),
         child: Stack(
           children: const [
             _LinearGradient(),
@@ -54,7 +56,10 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSize.spaceXXL,
+        vertical: AppSize.spaceXXXL,
+      ),
       child: Column(
         children: [
           const FortuneDivider(),
@@ -65,9 +70,9 @@ class _Content extends StatelessWidget {
             fortune,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: Colors.white,
-              fontSize: 28,
-              height: 1.5,
+              color: AppColors.white,
+              fontSize: AppSize.fontXXXL,
+              height: AppSize.lineHeightRelaxed,
               fontWeight: FontWeight.w600,
               fontFamily: "PlayfairDisplay",
             ),
@@ -92,7 +97,11 @@ class _LinearGradient extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xff1D1242), Color(0xff28175A), Color(0xff160B34)],
+          colors: [
+            AppColors.shareGradientStart,
+            AppColors.shareGradientMid,
+            AppColors.shareGradientEnd,
+          ],
         ),
       ),
     );
@@ -109,7 +118,7 @@ class _TopGlow extends StatelessWidget {
         gradient: RadialGradient(
           center: const Alignment(0, -.6),
           radius: 1.6,
-          colors: [Colors.purple.withOpacity(.18), Colors.transparent],
+          colors: [AppColors.purple.withOpacity(.18), AppColors.transparent],
         ),
       ),
     );
@@ -126,7 +135,7 @@ class _BottomGlow extends StatelessWidget {
         gradient: RadialGradient(
           center: const Alignment(1, 1),
           radius: 1.4,
-          colors: [Colors.deepPurple.withOpacity(.2), Colors.transparent],
+          colors: [AppColors.deepPurple.withOpacity(.2), AppColors.transparent],
         ),
       ),
     );
@@ -157,7 +166,7 @@ class _Sparkle extends StatelessWidget {
       top: top,
       left: left,
       right: right,
-      child: Icon(icon, size: size, color: Colors.white24),
+      child: Icon(icon, size: size, color: AppColors.grey),
     );
   }
 }
@@ -169,23 +178,43 @@ class _Stars extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Stack(
       children: [
-        _Sparkle(top: 80, left: 40, icon: Icons.auto_awesome, size: 18),
-        _Sparkle(top: 100, right: 60, icon: Icons.star_border, size: 8),
+        _Sparkle(
+          top: 80,
+          left: 40,
+          icon: Icons.auto_awesome,
+          size: AppSize.iconS,
+        ),
+        _Sparkle(
+          top: 100,
+          right: 60,
+          icon: Icons.star_border,
+          size: AppSize.iconXS,
+        ),
         _Sparkle(
           top: 150,
           right: 150,
           icon: Icons.auto_awesome_outlined,
-          size: 20,
+          size: AppSize.iconM,
         ),
-        _Sparkle(top: 180, right: 60, icon: Icons.star, size: 8),
-        _Sparkle(bottom: 180, left: 60, icon: Icons.star, size: 8),
-        _Sparkle(bottom: 80, right: 80, icon: Icons.auto_awesome, size: 18),
-        _Sparkle(bottom: 100, left: 60, icon: Icons.star_border, size: 8),
+        _Sparkle(top: 180, right: 60, icon: Icons.star, size: AppSize.iconXS),
+        _Sparkle(bottom: 180, left: 60, icon: Icons.star, size: AppSize.iconXS),
+        _Sparkle(
+          bottom: 80,
+          right: 80,
+          icon: Icons.auto_awesome,
+          size: AppSize.iconS,
+        ),
+        _Sparkle(
+          bottom: 100,
+          left: 60,
+          icon: Icons.star_border,
+          size: AppSize.iconXS,
+        ),
         _Sparkle(
           bottom: 150,
           right: 150,
           icon: Icons.auto_awesome_outlined,
-          size: 20,
+          size: AppSize.iconM,
         ),
       ],
     );
@@ -205,8 +234,8 @@ class _Quotes extends StatelessWidget {
           child: Text(
             "❝",
             style: TextStyle(
-              fontSize: 60,
-              color: Colors.white.withOpacity(.15),
+              fontSize: AppSize.fontHero,
+              color: AppColors.white.withOpacity(.15),
             ),
           ),
         ),
@@ -216,8 +245,8 @@ class _Quotes extends StatelessWidget {
           child: Text(
             "❞",
             style: TextStyle(
-              fontSize: 60,
-              color: Colors.white.withOpacity(.15),
+              fontSize: AppSize.fontHero,
+              color: AppColors.white.withOpacity(.15),
             ),
           ),
         ),

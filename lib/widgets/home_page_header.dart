@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:fortune_cookie_app/utils/app_colors.dart';
+import 'package:fortune_cookie_app/utils/app_size.dart';
 import 'package:fortune_cookie_app/widgets/fortune_divider.dart';
 
 class HomePageHeader extends StatelessWidget {
@@ -15,8 +17,8 @@ class HomePageHeader extends StatelessWidget {
           child: const Text(
             "Your Fortune",
             style: TextStyle(
-              fontSize: 38,
-              color: Colors.white,
+              fontSize: AppSize.fontDisplay,
+              color: AppColors.white,
               fontWeight: FontWeight.bold,
               fontFamily: "PlayfairDisplay",
             ),
@@ -29,17 +31,20 @@ class HomePageHeader extends StatelessWidget {
           child: const Text(
             "Discover a little wisdom for your day!",
             style: TextStyle(
-              fontSize: 16,
-              color: Colors.white,
+              fontSize: AppSize.fontS,
+              color: AppColors.white,
               fontFamily: "PlayfairDisplay",
             ),
             textAlign: TextAlign.center,
           ),
         ),
 
-        const SizedBox(height: 20),
+        const SizedBox(height: AppSize.spaceXL),
 
-        Image(image: AssetImage('assets/images/crystal_ball.png'), height: 160),
+        Image(
+          image: AssetImage('assets/images/crystal_ball.png'),
+          height: AppSize.crystalBallImageHeight,
+        ),
       ],
     );
   }

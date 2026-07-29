@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:fortune_cookie_app/utils/app_colors.dart';
+import 'package:fortune_cookie_app/utils/app_size.dart';
 
 class FortuneButton extends StatelessWidget {
   const FortuneButton({super.key, required this.onTap});
@@ -12,33 +14,39 @@ class FortuneButton extends StatelessWidget {
         GestureDetector(
           onTap: onTap,
           child: Container(
-            margin: const EdgeInsets.only(top: 20),
-            width: 90,
-            height: 90,
+            margin: const EdgeInsets.only(top: AppSize.spaceXL),
+            width: AppSize.fortuneButtonSize,
+            height: AppSize.fortuneButtonSize,
             decoration: BoxDecoration(
-              color: const Color(0xffFFF9F0),
-              borderRadius: BorderRadius.circular(50),
-              border: Border.all(color: const Color(0xffF4C66C), width: 3),
+              color: AppColors.cardCream,
+              borderRadius: BorderRadius.circular(AppSize.radiusRound),
+              border: Border.all(
+                color: AppColors.accent,
+                width: AppSize.borderMedium,
+              ),
               boxShadow: [
-                BoxShadow(color: Colors.purple.withOpacity(.5), blurRadius: 20),
+                BoxShadow(
+                  color: AppColors.purple.withOpacity(.5),
+                  blurRadius: AppSize.blurL,
+                ),
               ],
             ),
             child: const Center(
               child: Icon(
                 Icons.auto_awesome_sharp,
-                size: 40,
-                color: Color(0xffF4C66C),
+                size: AppSize.iconXXXL,
+                color: AppColors.accent,
               ),
             ),
           ),
         ),
 
-        const SizedBox(height: 20),
+        const SizedBox(height: AppSize.spaceXL),
         const Text(
           "Tap the button to reveal your fortune!",
           style: TextStyle(
-            fontSize: 16,
-            color: Colors.white,
+            fontSize: AppSize.fontS,
+            color: AppColors.white,
             fontFamily: "PlayfairDisplay",
           ),
           textAlign: TextAlign.center,

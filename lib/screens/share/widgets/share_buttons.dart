@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fortune_cookie_app/utils/app_colors.dart';
+import 'package:fortune_cookie_app/utils/app_size.dart';
 import 'package:fortune_cookie_app/utils/share_button.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -70,40 +72,40 @@ class ShareButtons extends StatelessWidget {
       children: [
         const Text(
           "Share with",
-          style: TextStyle(color: Colors.white70, fontSize: 20),
+          style: TextStyle(color: AppColors.white, fontSize: AppSize.fontXL),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: AppSize.spaceXL),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             ShareButton(
               icon: FontAwesomeIcons.whatsapp,
               label: "WhatsApp",
-              color: const Color(0xff25D366),
+              color: AppColors.whatsapp,
               onTap: _shareImage,
             ),
             ShareButton(
               icon: FontAwesomeIcons.instagram,
               label: "Instagram",
-              color: const Color(0xffC13584),
+              color: AppColors.instagram,
               onTap: _shareImage,
             ),
             ShareButton(
               icon: FontAwesomeIcons.facebook,
               label: "Facebook",
-              color: const Color(0xff1877F2),
+              color: AppColors.facebook,
               onTap: _shareImage,
             ),
             ShareButton(
               icon: FontAwesomeIcons.xTwitter,
               label: "X",
-              color: Colors.black,
+              color: AppColors.black,
               onTap: _shareToTwitter,
             ),
             ShareButton(
               icon: Icons.more_horiz,
               label: "More",
-              color: Colors.grey,
+              color: AppColors.grey,
               onTap: _shareImage,
             ),
           ],

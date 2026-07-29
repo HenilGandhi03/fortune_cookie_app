@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:fortune_cookie_app/screens/share/widgets/share_buttons.dart';
 import 'package:fortune_cookie_app/screens/share/widgets/share_card.dart';
+import 'package:fortune_cookie_app/utils/app_colors.dart';
+import 'package:fortune_cookie_app/utils/app_size.dart';
 
 class SharePage extends StatefulWidget {
   const SharePage({super.key, required this.fortune});
@@ -18,26 +20,26 @@ class _SharePageState extends State<SharePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xff1D1242),
+        backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: AppColors.white),
         title: const Text(
           "Share Fortune",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.white,
             fontWeight: FontWeight.bold,
             fontFamily: "PlayfairDisplay",
           ),
         ),
       ),
-      backgroundColor: const Color(0xff1D1242),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: AppSize.spaceXL),
           child: Column(
             children: [
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSize.spaceXXL),
 
               Expanded(
                 child: RepaintBoundary(
@@ -46,7 +48,7 @@ class _SharePageState extends State<SharePage> {
                 ),
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSize.spaceXL),
 
               ShareButtons(fortune: widget.fortune, repaintKey: _shareCardKey),
             ],

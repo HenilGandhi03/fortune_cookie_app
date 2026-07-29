@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fortune_cookie_app/utils/app_colors.dart';
+import 'package:fortune_cookie_app/utils/app_size.dart';
 
 class ShareButton extends StatelessWidget {
   const ShareButton({
@@ -18,24 +21,31 @@ class ShareButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: onTap == null
+          ? null
+          : () {
+              HapticFeedback.lightImpact();
+              onTap!();
+            },
       child: Column(
         children: [
           Container(
-            width: 60,
-            height: 60,
+            width: AppSize.shareButtonSize,
+            height: AppSize.shareButtonSize,
             decoration: BoxDecoration(
               color: color,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(AppSize.radiusM),
             ),
-            child: Center(child: FaIcon(icon, color: Colors.white, size: 28)),
+            child: Center(
+              child: FaIcon(icon, color: AppColors.white, size: AppSize.iconXL),
+            ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSize.spaceXS),
           Text(
             label,
             style: const TextStyle(
-              color: Colors.white,
-              fontSize: 12,
+              color: AppColors.white,
+              fontSize: AppSize.fontXS,
               fontWeight: FontWeight.bold,
             ),
           ),

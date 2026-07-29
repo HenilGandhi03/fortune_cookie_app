@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:fortune_cookie_app/utils/app_colors.dart';
+import 'package:fortune_cookie_app/utils/app_size.dart';
 import 'package:fortune_cookie_app/utils/context_extensions.dart';
 
 class BottomNavBar extends StatelessWidget {
@@ -7,7 +9,6 @@ class BottomNavBar extends StatelessWidget {
     required this.currentIndex,
     required this.onTap,
   });
-  
 
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -15,11 +16,16 @@ class BottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: context.height * .08,
-      margin: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+      height: context.height * AppSize.navBarHeightFactor,
+      margin: const EdgeInsets.fromLTRB(
+        AppSize.spaceL,
+        AppSize.spaceS,
+        AppSize.spaceL,
+        AppSize.spaceL,
+      ),
       decoration: BoxDecoration(
-        color: const Color(0xff2A1C5D),
-        borderRadius: BorderRadius.circular(18),
+        color: AppColors.navBar,
+        borderRadius: BorderRadius.circular(AppSize.radiusM),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -78,23 +84,20 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppSize.radiusS),
       onTap: () => onTap(index),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSize.spaceM),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              color: isSelected ? const Color(0xffF4C66C) : Colors.white70,
-            ),
-            const SizedBox(height: 6),
+            Icon(icon, color: isSelected ? AppColors.accent : AppColors.white),
+            const SizedBox(height: AppSize.spaceXXS),
             Text(
               text,
               style: TextStyle(
-                color: isSelected ? const Color(0xffF4C66C) : Colors.white70,
-                fontSize: 12,
+                color: isSelected ? AppColors.accent : AppColors.white,
+                fontSize: AppSize.fontXS,
               ),
             ),
           ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fortune_cookie_app/utils/app_colors.dart';
+import 'package:fortune_cookie_app/utils/app_size.dart';
 import 'package:fortune_cookie_app/widgets/fortune_divider.dart';
 
 class FortuneCard extends StatelessWidget {
@@ -20,24 +21,27 @@ class FortuneCard extends StatelessWidget {
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: const Color(0xffFFF9F0),
-            borderRadius: BorderRadius.circular(36),
-            border: Border.all(color: const Color(0xffF4C66C), width: 5),
+            color: AppColors.cardCream,
+            borderRadius: BorderRadius.circular(AppSize.radiusXL),
+            border: Border.all(
+              color: AppColors.accent,
+              width: AppSize.borderThick,
+            ),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSize.spaceS),
               FortuneDivider(),
 
               Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.all(AppSize.spaceXS),
                 child: Text(
                   fortune,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 26,
-                    height: 1.5,
+                    fontSize: AppSize.fontXXL,
+                    height: AppSize.lineHeightRelaxed,
                     color: AppColors.navBar,
                     fontWeight: FontWeight.w600,
                     fontFamily: "PlayfairDisplay",
@@ -46,13 +50,13 @@ class FortuneCard extends StatelessWidget {
               ),
 
               FortuneDivider(),
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSize.spaceS),
             ],
           ),
         ),
 
         Positioned(
-          right: 16,
+          right: AppSize.spaceL,
 
           child: IconButton(
             icon: const Icon(Icons.share, color: AppColors.accent),
