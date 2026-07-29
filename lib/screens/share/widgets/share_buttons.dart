@@ -63,7 +63,6 @@ class ShareButtons extends StatelessWidget {
       debugPrint('Twitter launch failed: $e');
     }
   }
-  
 
   @override
   Widget build(BuildContext context) {
