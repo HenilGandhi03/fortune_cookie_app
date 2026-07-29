@@ -28,6 +28,14 @@ class AllFortunesPage extends StatelessWidget {
             fontFamily: "PlayfairDisplay",
           ),
         ),
+        actions: [
+          if (history.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.delete_sweep_outlined),
+              tooltip: "Delete all",
+              onPressed: () => _confirmDeleteAll(context),
+            ),
+        ],
       ),
       body: history.isEmpty
           ? const Center(
@@ -43,16 +51,58 @@ class AllFortunesPage extends StatelessWidget {
               itemBuilder: (_, index) {
                 final item = history[index];
 
-                return FortuneTile(
-                  item: item,
-                  isLatest: index == 0,
-                  onToggleFavorite: () =>
-                      context.read<FortuneProvider>().toggleFavorite(item),
-                  onTap: () => onShareFortune(item.fortune),
+                return Dismissible(
+                  key: ValueKey(item.key),
+                  direction: DismissDirection.endToStart,
+                  background: Container(
+                    alignment: Alignment.centerRight,
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    decoration: BoxDecoration(
+                      color: Colors.redAccent,
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: const Icon(Icons.delete, color: Colors.white),
+                  ),
+                  onDismissed: (_) =>
+                      context.read<FortuneProvider>().removeFortune(item),
+                  child: FortuneTile(
+                    item: item,
+                    isLatest: index == 0,
+                    onToggleFavorite: () =>
+                        context.read<FortuneProvider>().toggleFavorite(item),
+                    onTap: () => onShareFortune(item.fortune),
+                  ),
                 );
               },
             ),
     );
+  }
+
+  Future<void> _confirmDeleteAll(BuildContext context) async {
+    final provider = context.read<FortuneProvider>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text("Delete all fortunes?"),
+        content: const Text(
+          "This will permanently remove all your fortune history, including favourites.",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text("Cancel"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text("Delete", style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      await provider.clearHistory();
+    }
   }
 }
 

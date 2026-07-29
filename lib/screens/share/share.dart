@@ -17,6 +17,20 @@ class _SharePageState extends State<SharePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: const Color(0xff1D1242),
+        elevation: 0,
+        centerTitle: true,
+        iconTheme: const IconThemeData(color: Colors.white),
+        title: const Text(
+          "Share Fortune",
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+            fontFamily: "PlayfairDisplay",
+          ),
+        ),
+      ),
       backgroundColor: const Color(0xff1D1242),
       body: SafeArea(
         child: Padding(
