@@ -43,8 +43,11 @@ class AllFortunesPage extends StatelessWidget {
       body: history.isEmpty
           ? const Center(
               child: Text(
-                "No fortunes yet",
-                style: TextStyle(color: AppColors.white),
+                "No fortunes cookies yet",
+                style: TextStyle(
+                  color: AppColors.white,
+                  fontSize: AppSize.fontXL,
+                ),
               ),
             )
           : ListView.separated(
