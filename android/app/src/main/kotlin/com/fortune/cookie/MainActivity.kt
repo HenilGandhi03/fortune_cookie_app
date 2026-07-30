@@ -1,4 +1,4 @@
-package com.example.fortune_cookie_app
+package com.fortune.cookie
 
 import io.flutter.embedding.android.FlutterActivity
 
