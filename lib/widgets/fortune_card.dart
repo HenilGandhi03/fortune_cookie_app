@@ -40,7 +40,7 @@ class FortuneCard extends StatelessWidget {
                   fortune,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: AppSize.fontXXL,
+                    fontSize: AppSize.fontXL,
                     height: AppSize.lineHeightRelaxed,
                     color: AppColors.navBar,
                     fontWeight: FontWeight.w600,

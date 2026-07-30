@@ -27,12 +27,12 @@ class _FortuneScreenState extends State<FortuneScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: const Color(0xff1D1242),
       body: SafeArea(
         child: Stack(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppSize.spaceL),
+              padding: EdgeInsets.symmetric(horizontal: 16),
               child: Column(
                 children: [
                   /// Header
@@ -41,8 +41,8 @@ class _FortuneScreenState extends State<FortuneScreen> {
                     children: [
                       const Icon(
                         Icons.menu,
-                        color: AppColors.accent,
-                        size: AppSize.iconXXL,
+                        color: Color(0xffF4C66C),
+                        size: 30,
                       ),
                       Consumer<FortuneProvider>(
                         builder: (context, provider, _) => IconButton(
@@ -56,8 +56,8 @@ class _FortuneScreenState extends State<FortuneScreen> {
                             provider.isCurrentFavorite
                                 ? Icons.star_rounded
                                 : Icons.star_border_outlined,
-                            color: AppColors.accent,
-                            size: AppSize.iconXXL,
+                            color: const Color(0xffF4C66C),
+                            size: 30,
                           ),
                         ),
                       ),

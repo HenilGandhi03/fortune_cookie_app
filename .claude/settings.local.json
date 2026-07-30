@@ -3,7 +3,15 @@
     "allow": [
       "Bash(rm /Users/henil/Desktop/Code/fortune_cookie_app/lib/providers/fortune_history.dart)",
       "Bash(flutter pub *)",
-      "Bash(flutter analyze *)"
+      "Bash(flutter analyze *)",
+      "Bash(flutter --version)",
+      "Bash(grep -rn \"compileSdkVersion\" /Users/henil/Flutter/flutter/packages/flutter_tools/gradle/src/main/kotlin/*.kt 2>/dev/null | head -20)",
+      "Read(//Users/henil/Flutter/flutter/packages/flutter_tools/gradle/src/main/kotlin/**)",
+      "Bash(ls /Users/henil/Library/Android/sdk/platforms/ 2>&1)",
+      "Read(//Users/henil/Library/Android/sdk/platforms/**)",
+      "Bash(grep -n \"postSplashScreenTheme\\\\|windowSplashScreen\" /Users/henil/Library/Android/sdk/platforms/android-31/data/res/values/public.xml 2>&1 | head -20)",
+      "Read(//Users/henil/Library/Android/sdk/platforms/android-31/data/res/values/**)",
+      "Read(//Users/henil/Library/Android/sdk/platforms/android-33/**)"
     ],
     "additionalDirectories": [
       "/Users/henil/Desktop/Code/fortune_cookie_app/lib/providers"
