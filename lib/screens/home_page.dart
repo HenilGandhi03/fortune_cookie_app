@@ -3,9 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:fortune_cookie_app/navbar/bottom_navbar.dart';
 import 'package:fortune_cookie_app/providers/fortune_provider.dart';
 import 'package:fortune_cookie_app/repositories/fortune_repository.dart';
-import 'package:fortune_cookie_app/screens/FortuneScreen.dart';
+import 'package:fortune_cookie_app/screens/fortune_screen.dart';
 import 'package:fortune_cookie_app/screens/all_fortunes.dart';
-import 'package:fortune_cookie_app/screens/favourites.dart';
+import 'package:fortune_cookie_app/screens/favorites.dart';
 import 'package:fortune_cookie_app/screens/share/share.dart';
 import 'package:fortune_cookie_app/utils/app_colors.dart';
 import 'package:provider/provider.dart';
@@ -53,7 +53,7 @@ class _HomePageState extends State<HomePage> {
         },
       ),
       AllFortunesPage(onShareFortune: _shareFortune),
-      FavouritesPage(onShareFortune: _shareFortune),
+      FavoritesPage(onShareFortune: _shareFortune),
       SharePage(fortune: currentFortune),
     ];
     return Scaffold(

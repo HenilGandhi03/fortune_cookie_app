@@ -5,8 +5,8 @@ import '../providers/fortune_provider.dart';
 import '../utils/app_colors.dart';
 import '../utils/app_size.dart';
 
-class FavouritesPage extends StatelessWidget {
-  const FavouritesPage({super.key, required this.onShareFortune});
+class FavoritesPage extends StatelessWidget {
+  const FavoritesPage({super.key, required this.onShareFortune});
 
   final ValueChanged<String> onShareFortune;
 
@@ -22,7 +22,7 @@ class FavouritesPage extends StatelessWidget {
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.white),
         title: const Text(
-          "Favourites",
+          "Favorites",
           style: TextStyle(
             color: AppColors.white,
             fontWeight: FontWeight.bold,
@@ -33,7 +33,7 @@ class FavouritesPage extends StatelessWidget {
       body: favorites.isEmpty
           ? const Center(
               child: Text(
-                'Your favourite fortunes will appear here.',
+                'Your favorite fortunes will appear here.',
                 style: TextStyle(
                   color: AppColors.white,
                   fontSize: AppSize.fontL,
