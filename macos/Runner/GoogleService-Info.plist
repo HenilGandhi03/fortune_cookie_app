@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyCGs6wP3mKm5YpFXnCgMyxhtPLzb1B3puk</string>
+	<key>GCM_SENDER_ID</key>
+	<string>859854013414</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.fortuneCookieApp</string>
+	<key>PROJECT_ID</key>
+	<string>fortune-cookieapp</string>
+	<key>STORAGE_BUCKET</key>
+	<string>fortune-cookieapp.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:859854013414:ios:6db56a3b7d1d289cbfcc27</string>
+</dict>
+</plist>

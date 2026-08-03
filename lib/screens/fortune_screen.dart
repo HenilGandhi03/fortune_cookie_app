@@ -5,8 +5,6 @@ import 'package:fortune_cookie_app/widgets/fortune_button.dart';
 import 'package:fortune_cookie_app/widgets/fortune_card.dart';
 import 'package:fortune_cookie_app/widgets/home_page_header.dart';
 import 'package:provider/provider.dart';
-import 'package:fortune_cookie_app/utils/app_colors.dart';
-import 'package:fortune_cookie_app/utils/app_size.dart';
 
 class FortuneScreen extends StatefulWidget {
   const FortuneScreen({

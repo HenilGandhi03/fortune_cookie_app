@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "859854013414",
+    "project_id": "fortune-cookieapp",
+    "storage_bucket": "fortune-cookieapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:859854013414:android:a5a0f3d5f34813dfbfcc27",
+        "android_client_info": {
+          "package_name": "com.fortune.cookie"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIjxH109B4tNdR-DyT4Pi5Uz3DE6MnIbg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
